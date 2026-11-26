@@ -3,23 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>I'm So Sorry, My Puchku 💜</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    
+    <title>2 Years • The Pec Deck Interrogation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <style>
+        /* =====================================================================
+           DESIGN SYSTEM — MIDNIGHT DOSSIER & STARLIGHT
+           Her Favorite Palette: Deep Black, Soft Moon Yellow, Warm Blush Pink
+           100% Self-Contained CSS (Zero external framework failures on mobile)
+           ===================================================================== */
         :root {
-            --bg-deep: #160f24;
-            --bg-mid: #28193d;
-            --bg-Plum: #3b2054;
-            --kuromi-black: #1e152a;
-            --kuromi-pink: #ff85b3;
-            --kuromi-hotpink: #ec4899;
-            --kuromi-softpink: #ffe4ef;
-            --kuromi-lavender: #f3e8ff;
-            --kuromi-purple: #c084fc;
-            --card-white: #fffbfd;
-            --text-dark: #231730;
-            --text-muted: #654f78;
+            --bg-void: #07060a;
+            --bg-elevated: #110f17;
+            --bg-card: rgba(20, 17, 28, 0.78);
+            --bg-card-solid: #15121e;
+            --yellow: #fceea7;
+            --yellow-dim: rgba(252, 238, 167, 0.16);
+            --yellow-border: rgba(252, 238, 167, 0.28);
+            --pink: #ffc2d1;
+            --pink-deep: #f08ca8;
+            --pink-dim: rgba(255, 194, 209, 0.14);
+            --pink-border: rgba(255, 194, 209, 0.3);
+            --text-main: #f6f1eb;
+            --text-soft: #c7bdc9;
+            --text-muted: #8b8191;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         }
 
         * {
@@ -29,1233 +42,1379 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-void);
+        }
+
+        body {
             width: 100%;
             min-height: 100dvh;
-            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-Plum) 100%);
-            background-attachment: fixed;
-            color: #ffffff;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            font-family: var(--font-sans);
             overflow-x: hidden;
-            user-select: none;
             -webkit-font-smoothing: antialiased;
+            line-height: 1.65;
         }
 
-        h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
-            letter-spacing: 0.2px;
-        }
-
-        /* Ambient Background Canvas */
-        #bg-canvas {
+        /* Ambient Constellation Canvas */
+        #constellation-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
             z-index: 0;
+            pointer-events: none;
         }
 
-        /* Main Mobile Container - Safe Margins & Bottom Clearance */
-        .page-wrapper {
+        /* Subtle Ambient Glow Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+        }
+        .orb-yellow {
+            width: 280px;
+            height: 280px;
+            background: var(--yellow);
+            top: -80px;
+            right: -90px;
+        }
+        .orb-pink {
+            width: 300px;
+            height: 300px;
+            background: var(--pink);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        /* =====================================================================
+           OPENING OVERLAY — CASE FILE COVER
+           ===================================================================== */
+        #cover-screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            background: radial-gradient(circle at 50% 35%, #161221 0%, #07060a 75%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 24px;
+            text-align: center;
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+        }
+
+        #cover-screen.is-closed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cover-frame {
+            width: 100%;
+            max-width: 380px;
+            padding: 36px 24px;
+            border: 1px solid var(--yellow-border);
+            border-radius: 26px;
+            background: rgba(16, 13, 24, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(252, 238, 167, 0.12);
+            position: relative;
+        }
+
+        .cover-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--yellow);
+            border: 1px solid var(--yellow-border);
+            background: var(--yellow-dim);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: softRise 1s 0.25s forwards ease-out;
+        }
+
+        .cover-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pink);
+            box-shadow: 0 0 8px var(--pink);
+            animation: blinkPulse 2s infinite;
+        }
+
+        .cover-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: softRise 1.1s 0.6s forwards ease-out;
+        }
+
+        .cover-title em {
+            color: var(--pink);
+            font-style: italic;
+        }
+
+        .cover-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            line-height: 1.8;
+            padding: 14px 0;
+            margin: 16px 0 26px 0;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            text-align: left;
+            opacity: 0;
+            animation: softRise 1.1s 1s forwards ease-out;
+        }
+
+        .cover-meta span {
+            color: var(--yellow);
+        }
+
+        .btn-open-file {
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--pink-border);
+            background: linear-gradient(135deg, rgba(255, 194, 209, 0.18) 0%, rgba(252, 238, 167, 0.14) 100%);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-style: italic;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 0 28px rgba(255, 194, 209, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            opacity: 0;
+            animation: softRise 1.1s 1.35s forwards ease-out;
+        }
+
+        .btn-open-file:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes softRise {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes blinkPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        /* =====================================================================
+           MAIN CONTENT LAYOUT — MOBILE FIRST + NETLIFY SAFE CLEARANCE
+           ===================================================================== */
+        .page-container {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 440px;
+            max-width: 480px;
             margin: 0 auto;
-            padding: 24px 18px 120px 18px;
+            padding: 36px 18px 140px 18px; /* Generous bottom padding for iOS bar & Netlify badge */
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 28px;
         }
 
-        /* Cute Card Styles */
-        .kawaii-card {
-            background: var(--card-white);
-            color: var(--text-dark);
-            border: 3px solid var(--kuromi-pink);
-            border-radius: 28px;
-            padding: 26px 22px;
-            box-shadow: 0 10px 0 var(--kuromi-black), 0 18px 36px rgba(0, 0, 0, 0.35);
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glass Dossier Card */
+        .dossier-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 26px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
             position: relative;
+            overflow: hidden;
         }
 
-        .kawaii-card-dark {
-            background: rgba(30, 21, 42, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #ffffff;
-            border: 3px solid var(--kuromi-pink);
-            border-radius: 28px;
-            padding: 24px 20px;
-            box-shadow: 0 10px 0 #0d0814, 0 18px 36px rgba(0, 0, 0, 0.45);
-            position: relative;
+        .dossier-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--yellow-border), var(--pink-border), transparent);
         }
 
-        /* Pill Badges */
-        .badge-pill {
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--yellow);
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: var(--kuromi-black);
-            color: var(--kuromi-pink);
-            font-family: 'Fredoka', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.6px;
-            padding: 6px 14px;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .section-tag.pink {
+            color: var(--pink);
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: 27px;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .section-heading em {
+            color: var(--pink);
+            font-style: italic;
+        }
+
+        .section-heading .gold {
+            color: var(--yellow);
+        }
+
+        .body-text {
+            font-size: 15px;
+            color: var(--text-soft);
+            font-weight: 300;
+            line-height: 1.75;
+        }
+
+        .body-text + .body-text {
+            margin-top: 12px;
+        }
+
+        /* =====================================================================
+           SECTION 1: HERO BANNER + PEC DECK FLY ILLUSTRATION
+           ===================================================================== */
+        .hero-header {
+            text-align: center;
+            padding: 14px 6px 4px 6px;
+        }
+
+        .two-year-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
             border-radius: 999px;
-            border: 1.5px solid var(--kuromi-pink);
+            border: 1px solid var(--pink-border);
+            background: var(--pink-dim);
+            color: var(--pink);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero-big-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-weight: 500;
+            line-height: 1.15;
             margin-bottom: 14px;
+            background: linear-gradient(135deg, #ffffff 10%, var(--yellow) 60%, var(--pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .badge-lavender {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--kuromi-lavender);
-            color: #6b21a8;
-            font-family: 'Fredoka', sans-serif;
+        .hero-sub {
+            font-size: 15px;
+            color: var(--text-soft);
+            font-weight: 300;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        /* Custom Pec Deck Fly Illustration Box */
+        .machine-stage {
+            margin: 20px 0 18px 0;
+            padding: 20px 16px 14px 16px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(252, 238, 167, 0.05) 0%, rgba(255, 194, 209, 0.06) 100%);
+            border: 1px solid rgba(252, 238, 167, 0.16);
+            text-align: center;
+            position: relative;
+        }
+
+        .machine-svg-wrap {
+            width: 190px;
+            height: 145px;
+            margin: 0 auto 8px auto;
+        }
+
+        /* Subtle animated arms on the Pec Deck Fly SVG */
+        .fly-arm-left {
+            transform-origin: 65px 52px;
+            animation: pecFlyLeft 3.6s ease-in-out infinite;
+        }
+        .fly-arm-right {
+            transform-origin: 155px 52px;
+            animation: pecFlyRight 3.6s ease-in-out infinite;
+        }
+        @keyframes pecFlyLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-16deg); }
+        }
+        @keyframes pecFlyRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(16deg); }
+        }
+
+        .machine-caption {
+            font-family: var(--font-mono);
             font-size: 11px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 1.5px solid #d8b4fe;
+            color: var(--yellow);
+            opacity: 0.9;
+            letter-spacing: 0.6px;
         }
 
-        /* Hero Section Typography */
-        .hero-center {
+        /* =====================================================================
+           SECTION 2: INTERACTIVE INTERROGATION LOG (2 PERSPECTIVES TOGGLE)
+           ===================================================================== */
+        .toggle-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: rgba(7, 6, 10, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 5px;
+            margin: 18px 0 20px 0;
+        }
+
+        .toggle-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 10px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, rgba(252, 238, 167, 0.2) 0%, rgba(255, 194, 209, 0.22) 100%);
+            color: var(--text-main);
+            border: 1px solid var(--pink-border);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .log-panel {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadePanel 0.45s ease;
+        }
+
+        .log-panel.active {
+            display: flex;
+        }
+
+        @keyframes fadePanel {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-bubble {
+            padding: 13px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.55;
+            position: relative;
+        }
+
+        .bubble-her {
+            background: rgba(255, 194, 209, 0.1);
+            border: 1px solid rgba(255, 194, 209, 0.24);
+            color: var(--text-main);
+            border-bottom-left-radius: 6px;
+        }
+
+        .bubble-me {
+            background: rgba(252, 238, 167, 0.08);
+            border: 1px solid rgba(252, 238, 167, 0.22);
+            color: var(--yellow);
+            border-bottom-right-radius: 6px;
+            margin-left: 16px;
+        }
+
+        .bubble-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .brain-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .brain-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 12px;
             text-align: center;
         }
 
-        .kuromi-avatar-wrap {
-            width: 155px;
-            height: 155px;
-            margin: 4px auto 14px auto;
-            animation: floatBob 3s ease-in-out infinite;
-        }
-
-        @keyframes floatBob {
-            0%, 100% { transform: translateY(0px) rotate(-1deg); }
-            50% { transform: translateY(-7px) rotate(1.5deg); }
-        }
-
-        @keyframes tearFall {
-            0% { transform: translateY(0) scale(0.85); opacity: 0.95; }
-            100% { transform: translateY(14px) scale(1.1); opacity: 0; }
-        }
-        .tear-drop {
-            animation: tearFall 1.3s infinite ease-in;
-        }
-
-        .hero-title {
-            font-size: 24px;
-            line-height: 1.25;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-        }
-
-        .hero-desc {
-            font-size: 14.5px;
-            line-height: 1.6;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* Video Player Section */
-        .video-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .video-title {
-            font-size: 18px;
-            color: var(--kuromi-pink);
-            line-height: 1.2;
-        }
-
-        .video-sub {
-            font-size: 12px;
-            color: #e9d5ff;
-            margin-top: 3px;
-            font-weight: 600;
-        }
-
-        .sound-btn {
-            background: #2d1d42;
-            color: #ffd6e7;
-            border: 1.5px solid var(--kuromi-pink);
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .video-stage {
-            position: relative;
-            width: 100%;
-            height: 235px;
-            background: linear-gradient(180deg, #251538 0%, #3f2157 100%);
-            border: 3px solid #120b1a;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.4);
-        }
-
-        #video-canvas {
-            width: 100%;
-            height: 100%;
+        .brain-stat-val {
+            font-family: var(--font-mono);
+            font-size: 17px;
+            color: var(--pink);
+            font-weight: 500;
             display: block;
         }
 
-        .video-subtitle-pill {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            background: rgba(18, 10, 28, 0.9);
-            border: 1.5px solid var(--kuromi-pink);
-            color: #ffffff;
-            padding: 8px 12px;
-            border-radius: 14px;
-            font-size: 12.5px;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.35;
-            z-index: 15;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-        }
-
-        .play-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(18, 10, 28, 0.48);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 20;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
-
-        .play-overlay.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .play-circle-btn {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff85b3 0%, #ec4899 100%);
-            border: 3px solid var(--kuromi-black);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 5px 0 var(--kuromi-black), 0 0 20px rgba(255, 133, 179, 0.6);
-            animation: pulseHeart 1.4s infinite ease-in-out;
-        }
-
-        .play-triangle {
-            width: 0;
-            height: 0;
-            border-top: 10px solid transparent;
-            border-bottom: 10px solid transparent;
-            border-left: 16px solid var(--kuromi-black);
-            margin-left: 4px;
-        }
-
-        .play-tag {
-            margin-top: 10px;
-            background: var(--kuromi-black);
-            color: var(--kuromi-pink);
-            border: 1.5px solid var(--kuromi-pink);
-            font-family: 'Fredoka', sans-serif;
+        .brain-stat-lbl {
             font-size: 11px;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 999px;
-        }
-
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.09); }
-        }
-
-        /* Video Controls Bar */
-        .progress-track {
-            width: 100%;
-            height: 10px;
-            background: #140c1f;
-            border-radius: 999px;
-            border: 1.5px solid rgba(255, 133, 179, 0.45);
-            overflow: hidden;
-            margin: 12px 0 10px 0;
-            cursor: pointer;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ff85b3 0%, #c084fc 100%);
-            transition: width 0.1s linear;
-        }
-
-        .controls-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #e9d5ff;
-            font-weight: 700;
-        }
-
-        .ctrl-btns {
-            display: flex;
-            gap: 8px;
-        }
-
-        .ctrl-btn-pink {
-            background: var(--kuromi-pink);
-            color: var(--kuromi-black);
-            border: 2px solid var(--kuromi-black);
-            border-radius: 999px;
-            padding: 5px 13px;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .ctrl-btn-dark {
-            background: #2d1d42;
-            color: #f3e8ff;
-            border: 1.5px solid rgba(192, 132, 252, 0.5);
-            border-radius: 999px;
-            padding: 5px 12px;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        /* Section 3: Mehandi & Treats Promise */
-        .row-between {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .stamp-count-text {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--kuromi-hotpink);
-        }
-
-        .section-title-dark {
-            font-size: 22px;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-            line-height: 1.25;
-        }
-
-        .section-sub-dark {
-            font-size: 13.5px;
-            line-height: 1.55;
             color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 16px;
+            margin-top: 2px;
+            display: block;
         }
 
-        .festival-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .stamp-card {
-            background: #faf5ff;
-            border: 2px dashed #c084fc;
-            border-radius: 18px;
-            padding: 14px 10px;
-            text-align: center;
+        /* =====================================================================
+           SECTION 3: THEN VS NOW (2 YEARS JOURNEY)
+           ===================================================================== */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 18px;
             position: relative;
-            cursor: pointer;
-            transition: all 0.25s ease;
+            padding-left: 20px;
         }
 
-        .stamp-card.stamped {
-            background: #fff0f6;
-            border: 2.5px solid var(--kuromi-hotpink);
-            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.18);
-            transform: translateY(-2px);
-        }
-
-        .stamp-ribbon {
+        .timeline-list::before {
+            content: '';
             position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: linear-gradient(180deg, var(--yellow), var(--pink), transparent);
+        }
+
+        .timeline-step {
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -19px;
             top: 6px;
-            right: 6px;
-            background: var(--kuromi-hotpink);
-            color: #fff;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 9.5px;
-            font-weight: 600;
-            padding: 2px 7px;
-            border-radius: 999px;
-            transform: scale(0);
-            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg-void);
+            border: 2px solid var(--yellow);
+            box-shadow: 0 0 10px var(--yellow);
         }
 
-        .stamp-card.stamped .stamp-ribbon {
-            transform: scale(1) rotate(-6deg);
+        .timeline-step.now .timeline-dot {
+            border-color: var(--pink);
+            box-shadow: 0 0 10px var(--pink);
         }
 
-        .stamp-emoji {
-            font-size: 24px;
-            margin-bottom: 6px;
+        .timeline-year {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 4px;
         }
 
-        .stamp-name {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 3px;
+        .timeline-step.now .timeline-year {
+            color: var(--pink);
         }
 
-        .stamp-note {
+        .timeline-content {
+            font-size: 14.5px;
+            color: var(--text-soft);
+            line-height: 1.65;
+        }
+
+        .memory-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .chip {
             font-size: 11.5px;
-            line-height: 1.35;
-            color: var(--text-muted);
-            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(252, 238, 167, 0.18);
+            color: var(--text-soft);
         }
 
-        /* VIP Food & Care Box (Laphing + Matilda Cake) */
-        .vip-box {
-            background: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 100%);
-            border: 2px solid #f9a8d4;
-            border-radius: 20px;
-            padding: 15px 14px;
-        }
-
-        .vip-title {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #9d174d;
-            margin-bottom: 8px;
+        /* =====================================================================
+           SECTION 4: INTERACTIVE YEAR-2 INTERROGATION DECK
+           ===================================================================== */
+        .progress-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: space-between;
+            margin-bottom: 14px;
         }
 
-        .vip-list {
-            list-style: none;
+        .oath-counter {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--pink);
+            background: var(--pink-dim);
+            border: 1px solid var(--pink-border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .question-stack {
             display: flex;
             flex-direction: column;
-            gap: 7px;
-            font-size: 12.5px;
-            line-height: 1.45;
-            color: #3b1c47;
-            font-weight: 600;
-        }
-
-        .highlight-food {
-            background: #ffffff;
-            color: #be185d;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 700;
-            border: 1px solid #fbcfe8;
-        }
-
-        /* Forgiveness Interactive Box */
-        .forgive-arena {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             gap: 12px;
             margin-top: 16px;
-            min-height: 115px;
-            position: relative;
         }
 
-        .btn-main-pink {
-            width: 100%;
-            max-width: 260px;
-            background: linear-gradient(135deg, #ff85b3 0%, #ec4899 100%);
-            color: #ffffff;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            padding: 13px 24px;
-            border-radius: 999px;
-            border: 3px solid var(--kuromi-black);
-            box-shadow: 0 5px 0 var(--kuromi-black);
+        .q-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 16px 18px;
             cursor: pointer;
+            transition: all 0.35s ease;
+            text-align: left;
+            width: 100%;
+            color: inherit;
+        }
+
+        .q-card:hover {
+            border-color: var(--pink-border);
+        }
+
+        .q-card.opened {
+            background: linear-gradient(145deg, rgba(255, 194, 209, 0.09) 0%, rgba(252, 238, 167, 0.06) 100%);
+            border-color: var(--yellow-border);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-num {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--yellow);
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .q-prompt {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .q-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--pink-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink);
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: transform 0.35s ease, background 0.35s ease;
+        }
+
+        .q-card.opened .q-icon {
+            transform: rotate(45deg);
+            background: var(--pink);
+            color: var(--bg-void);
+        }
+
+        .q-answer-wrap {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+            opacity: 0;
+        }
+
+        .q-card.opened .q-answer-wrap {
+            max-height: 240px;
+            opacity: 1;
+        }
+
+        .q-answer {
+            margin-top: 13px;
+            padding-top: 13px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.14);
+            font-size: 14px;
+            color: var(--text-soft);
+            line-height: 1.68;
+        }
+
+        .oath-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--yellow);
+            margin-bottom: 4px;
+        }
+
+        /* =====================================================================
+           SECTION 5: FINAL RENEWAL STAMP & LOVE NOTE
+           ===================================================================== */
+        .renewal-card {
+            text-align: center;
+            border-color: var(--pink-border);
+            background: linear-gradient(165deg, rgba(25, 19, 34, 0.92) 0%, rgba(16, 13, 22, 0.94) 100%);
+        }
+
+        .stamp-seal {
+            margin: 22px auto 18px auto;
+            padding: 14px 20px;
+            border: 2px dashed var(--yellow-border);
+            border-radius: 18px;
+            background: rgba(252, 238, 167, 0.04);
+            transition: all 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stamp-seal.stamped {
+            border-style: solid;
+            border-color: var(--pink);
+            background: linear-gradient(135deg, rgba(255, 194, 209, 0.15) 0%, rgba(252, 238, 167, 0.12) 100%);
+            transform: scale(1.02);
+            box-shadow: 0 0 32px rgba(255, 194, 209, 0.22);
+        }
+
+        .stamp-status {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .stamp-seal.stamped .stamp-status {
+            color: var(--yellow);
+        }
+
+        .stamp-big-text {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        .btn-renew {
+            width: 100%;
+            padding: 16px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--yellow);
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 100%);
+            color: #16101f;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(255, 194, 209, 0.28);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-main-pink:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 var(--kuromi-black);
+        .btn-renew:active {
+            transform: scale(0.97);
         }
 
-        .btn-dodge-lavender {
-            background: var(--kuromi-lavender);
-            color: var(--text-dark);
-            font-family: 'Fredoka', sans-serif;
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 9px 20px;
-            border-radius: 999px;
-            border: 2.5px solid var(--kuromi-black);
-            box-shadow: 0 4px 0 var(--kuromi-black);
-            cursor: pointer;
-            transition: transform 0.2s ease;
+        .final-confession {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.8s ease, opacity 0.8s ease, margin-top 0.6s ease;
         }
 
-        /* Celebration Modal - Strictly Hidden Until Clicked */
-        .modal-backdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(15, 9, 24, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+        .final-confession.revealed {
+            max-height: 360px;
+            opacity: 1;
+            margin-top: 22px;
         }
 
-        .modal-backdrop.open {
-            display: flex;
-            animation: fadeInModal 0.35s ease forwards;
-        }
-
-        @keyframes fadeInModal {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .pact-certificate {
-            background: var(--kuromi-black);
-            color: #fce7f3;
-            border: 2px solid var(--kuromi-pink);
-            border-radius: 18px;
-            padding: 14px;
-            text-align: left;
-            font-size: 12.5px;
+        .final-quote {
+            font-family: var(--font-serif);
+            font-size: 21px;
             line-height: 1.5;
-            margin: 14px 0 18px 0;
+            color: var(--yellow);
+            margin-bottom: 12px;
         }
 
-        .pact-header {
+        .final-sign {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--pink);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
             text-align: center;
-            color: var(--kuromi-pink);
-            font-family: 'Fredoka', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            border-bottom: 1px solid rgba(255, 133, 179, 0.3);
-            padding-bottom: 8px;
-            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding-top: 10px;
+            opacity: 0.75;
         }
 
-        .pact-item {
-            margin-bottom: 6px;
-        }
-
-        /* Floating Emoji Burst */
-        .burst-particle {
+        /* Floating Star Burst Particle */
+        .burst-star {
             position: fixed;
             pointer-events: none;
-            z-index: 2000;
-            font-size: 22px;
+            z-index: 999;
+            font-size: 18px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Ambient Sparkles Canvas -->
-    <canvas id="bg-canvas"></canvas>
+    <!-- Ambient Starlight Background -->
+    <canvas id="constellation-canvas"></canvas>
+    <div class="ambient-orb orb-yellow"></div>
+    <div class="ambient-orb orb-pink"></div>
 
-    <div class="page-wrapper">
-
-        <!-- 1. HERO CARD: GENUINE KUROMI APOLOGY -->
-        <section class="kawaii-card hero-center">
-            <div class="badge-pill">
-                <span>💀🎀</span> OFFICIAL KUROMI APOLOGY <span>🎀💀</span>
+    <!-- =================================================================
+         OPENING COVER SCREEN: CASE FILE #002
+         ================================================================= -->
+    <div id="cover-screen" role="dialog" aria-label="2 Year Anniversary Case File">
+        <div class="cover-frame">
+            <div class="cover-stamp">
+                <span class="cover-dot"></span>
+                <span>Case File #002 • Two Years</span>
             </div>
 
-            <!-- Proportionate, Clean Sanrio Kuromi SVG -->
-            <div class="kuromi-avatar-wrap">
-                <svg viewBox="0 0 220 220" width="100%" height="100%">
-                    <!-- Left Jester Ear -->
-                    <path d="M72,92 C35,42 26,22 45,16 C64,10 86,46 95,78 Z" fill="#1e152a" stroke="#110a19" stroke-width="4" stroke-linejoin="round"/>
-                    <!-- Right Jester Ear -->
-                    <path d="M148,92 C185,42 194,22 175,16 C156,10 134,46 125,78 Z" fill="#1e152a" stroke="#110a19" stroke-width="4" stroke-linejoin="round"/>
-                    
-                    <!-- Ear Pink Pom-Poms -->
-                    <circle cx="38" cy="18" r="12" fill="#ff85b3" stroke="#1e152a" stroke-width="3.5"/>
-                    <circle cx="182" cy="18" r="12" fill="#ff85b3" stroke="#1e152a" stroke-width="3.5"/>
-
-                    <!-- Main Black Hood -->
-                    <ellipse cx="110" cy="122" rx="64" ry="52" fill="#1e152a" stroke="#110a19" stroke-width="4"/>
-
-                    <!-- White Face -->
-                    <ellipse cx="110" cy="133" rx="49" ry="37" fill="#ffffff" stroke="#1e152a" stroke-width="3.5"/>
-
-                    <!-- Forehead V-Peak -->
-                    <path d="M74,98 Q110,124 146,98 Q110,76 74,98 Z" fill="#1e152a"/>
-
-                    <!-- Pink Skull Icon on Forehead -->
-                    <ellipse cx="110" cy="92" rx="12" ry="10" fill="#ff85b3" stroke="#1e152a" stroke-width="2.5"/>
-                    <rect x="104" y="99" width="12" height="5" rx="2" fill="#ff85b3" stroke="#1e152a" stroke-width="2"/>
-                    <circle cx="106" cy="92" r="2.5" fill="#1e152a"/>
-                    <circle cx="114" cy="92" r="2.5" fill="#1e152a"/>
-
-                    <!-- Cute Puppy Eyes -->
-                    <ellipse cx="87" cy="132" rx="7.5" ry="9.5" fill="#1e152a"/>
-                    <circle cx="85" cy="128" r="3" fill="#ffffff"/>
-                    <circle cx="89" cy="135" r="1.5" fill="#ffffff"/>
-
-                    <ellipse cx="133" cy="132" rx="7.5" ry="9.5" fill="#1e152a"/>
-                    <circle cx="131" cy="128" r="3" fill="#ffffff"/>
-                    <circle cx="135" cy="135" r="1.5" fill="#ffffff"/>
-
-                    <!-- Apologetic Eyebrows -->
-                    <path d="M77,119 Q86,115 93,121" fill="none" stroke="#1e152a" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M143,119 Q134,115 127,121" fill="none" stroke="#1e152a" stroke-width="3" stroke-linecap="round"/>
-
-                    <!-- Rosy Cheeks -->
-                    <ellipse cx="73" cy="141" rx="8" ry="4.5" fill="#ff9ebb" opacity="0.8"/>
-                    <ellipse cx="147" cy="141" rx="8" ry="4.5" fill="#ff9ebb" opacity="0.8"/>
-
-                    <!-- Animated Teardrops -->
-                    <circle cx="80" cy="144" r="3.5" fill="#60a5fa" class="tear-drop"/>
-                    <circle cx="140" cy="144" r="3.5" fill="#60a5fa" class="tear-drop"/>
-
-                    <!-- Pink Nose & Tiny Sorry Mouth -->
-                    <ellipse cx="110" cy="138" rx="3.5" ry="2.5" fill="#ff85b3"/>
-                    <path d="M104,148 Q110,143 116,148" fill="none" stroke="#1e152a" stroke-width="2.8" stroke-linecap="round"/>
-
-                    <!-- Cute Heart Held Below Chin (Plenty of room for text!) -->
-                    <rect x="68" y="168" width="84" height="28" rx="14" fill="#ff85b3" stroke="#1e152a" stroke-width="3"/>
-                    <text x="110" y="186" text-anchor="middle" fill="#1e152a" font-family="Fredoka, sans-serif" font-weight="700" font-size="12.5">I'M SO SORRY 💜</text>
-                </svg>
-            </div>
-
-            <h1 class="hero-title font-display">
-                I Said Something I Didn't Mean... 🥺
+            <h1 class="cover-title">
+                The <em>Pec Deck Fly</em> Interrogation
             </h1>
-            <p class="hero-desc">
-                My mouth spoke faster than my brain, and I hurt the girl who means the entire world to me. I didn't mean a single word of it, my baby.
-            </p>
-        </section>
 
-        <!-- 2. BUILT-IN KUROMI APOLOGY MINI-MOVIE -->
-        <section class="kawaii-card-dark">
-            <div class="video-header">
-                <div>
-                    <h2 class="video-title font-display">🎬 Apology Mini-Movie</h2>
-                    <p class="video-sub">Watch Kuromi bring your favorite treats 💜</p>
-                </div>
-                <button id="btn-sound" class="sound-btn">🎵 Sound: ON</button>
+            <div class="cover-meta">
+                <div>LOCATION : <span>The Gym (Pec Deck Machine)</span></div>
+                <div>DETECTIVE: <span>You (Mid-Set & Fearless)</span></div>
+                <div>SUSPECT  : <span>Me (Mind Completely Blank)</span></div>
+                <div>STATUS   : <span>2 Years & Still Mesmerized</span></div>
             </div>
 
-            <div class="video-stage">
-                <canvas id="video-canvas"></canvas>
-
-                <div id="video-subtitle" class="video-subtitle-pill">
-                    Tap Play ▶ to watch my apology film for you 🥺
-                </div>
-
-                <div id="play-overlay" class="play-overlay">
-                    <div class="play-circle-btn">
-                        <div class="play-triangle"></div>
-                    </div>
-                    <span class="play-tag">Play Apology Film (0:24)</span>
-                </div>
-            </div>
-
-            <div class="progress-track" id="progress-track">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-
-            <div class="controls-row">
-                <div class="ctrl-btns">
-                    <button id="btn-play" class="ctrl-btn-pink">▶ Play</button>
-                    <button id="btn-next-scene" class="ctrl-btn-dark">Next Scene ⏭</button>
-                </div>
-                <span id="scene-label">Scene 1 / 4</span>
-            </div>
-        </section>
-
-        <!-- 3. FESTIVAL MEHANDI + LAPHING & MATILDA CAKE PROMISE -->
-        <section class="kawaii-card">
-            <div class="row-between">
-                <span class="badge-lavender">🌿 LIFETIME VOUCHER</span>
-                <span class="stamp-count-text" id="stamp-counter">0 / 4 Stamped</span>
-            </div>
-
-            <h2 class="section-title-dark font-display">
-                My Festival Mehandi Promise ✋🏻🌿
-            </h2>
-            <p class="section-sub-dark">
-                I’m making this an official rule for us: <strong>In every important festival, I will get your Mehandi done!</strong> Tap each festival below to stamp my promise:
-            </p>
-
-            <div class="festival-grid">
-                <div class="stamp-card" data-stamp="0">
-                    <span class="stamp-ribbon">PROMISED ✓</span>
-                    <div class="stamp-emoji">🪔✨</div>
-                    <div class="stamp-name">Diwali & Pooja</div>
-                    <div class="stamp-note">Full hands dark stain + matching bangles</div>
-                </div>
-
-                <div class="stamp-card" data-stamp="1">
-                    <span class="stamp-ribbon">PROMISED ✓</span>
-                    <div class="stamp-emoji">🌙🌸</div>
-                    <div class="stamp-name">Karwa Chauth & Teej</div>
-                    <div class="stamp-note">My name hidden in your mehandi design</div>
-                </div>
-
-                <div class="stamp-card" data-stamp="2">
-                    <span class="stamp-ribbon">PROMISED ✓</span>
-                    <div class="stamp-emoji">🥁💐</div>
-                    <div class="stamp-name">Holi, Dooj & Rakhi</div>
-                    <div class="stamp-note">Booking the best mehandi artist for you</div>
-                </div>
-
-                <div class="stamp-card" data-stamp="3">
-                    <span class="stamp-ribbon">PROMISED ✓</span>
-                    <div class="stamp-emoji">🍜🍫</div>
-                    <div class="stamp-name">Weddings & Dates</div>
-                    <div class="stamp-note">Feeding you Laphing & Matilda cake!</div>
-                </div>
-            </div>
-
-            <!-- VIP Treats Package with Laphing & Matilda Chocolate Cake -->
-            <div class="vip-box">
-                <div class="vip-title">
-                    <span>🎀</span> Your Mehandi & Cravings VIP Package:
-                </div>
-                <ul class="vip-list">
-                    <li>✦ I will feed you <span class="highlight-food">spicy Laphing 🍜🌶️</span> with my own hands while your mehandi dries!</li>
-                    <li>✦ Dessert duty: Treating you to rich, gooey <span class="highlight-food">Matilda Chocolate Cake 🍫🎂</span> whenever you crave it.</li>
-                    <li>✦ I will apply the lemon-sugar mixture & take 50 cute photos of your mehandi stain!</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 4. SINCERE HEART-TO-HEART + FORGIVENESS BUTTONS -->
-        <section class="kawaii-card hero-center">
-            <div class="badge-pill">💜 FROM MY HEART 💜</div>
-            <h2 class="section-title-dark font-display">
-                Will You Forgive Your Dummy? 🥺
-            </h2>
-            <p class="section-sub-dark" id="plead-text" style="margin-bottom: 6px;">
-                Even Kuromi has a super soft pink heart inside—and mine belongs 100% to you.
-            </p>
-
-            <div class="forgive-arena">
-                <button id="btn-yes" class="btn-main-pink">
-                    Yes, I Forgive You! 💜✨
-                </button>
-                <button id="btn-no" class="btn-dodge-lavender">
-                    Hmph, Still Mad 😤
-                </button>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- CELEBRATION MODAL (Appears ONLY when she taps Yes) -->
-    <div id="celebration-modal" class="modal-backdrop">
-        <div class="kawaii-card hero-center" style="max-width: 380px; width: 100%;">
-            <div style="font-size: 42px; margin-bottom: 6px;">💜🎀🍫</div>
-            <h2 class="hero-title font-display">
-                YAYYY! Thank You Baby! 🥹
-            </h2>
-            <p class="hero-desc" style="font-size: 13.5px;">
-                I promise to always be gentle with my words and treat you like the queen you are.
-            </p>
-
-            <div class="pact-certificate">
-                <div class="pact-header">📜 OFFICIAL KUROMI PACT SEALED</div>
-                <div class="pact-item">✅ <strong>Festival Mehandi Pass:</strong> Activated for every festival forever 🌿✋🏻</div>
-                <div class="pact-item">✅ <strong>Cravings Duty:</strong> Feeding you <strong>Laphing</strong> 🍜 & <strong>Matilda Chocolate Cake</strong> 🍫🎂 while your hands dry!</div>
-                <div class="pact-item">✅ <strong>Apology Tax:</strong> Unlimited tight hugs & forehead kisses owed 🫂💋</div>
-            </div>
-
-            <button id="btn-celebrate-more" class="btn-main-pink" style="max-width: 100%;">
-                Send Hugs, Laphing & Cake! 🍜🎂💜
+            <button id="btn-open-file" class="btn-open-file" type="button">
+                Open Our 2-Year File ✦
             </button>
         </div>
     </div>
 
+    <!-- =================================================================
+         MAIN STORY EXPERIENCE
+         ================================================================= -->
+    <main class="page-container" id="main-experience">
+
+        <!-- HERO HEADER -->
+        <header class="hero-header reveal">
+            <div class="two-year-pill">✦ Two Years Since We Met ✦</div>
+            <h1 class="hero-big-title">Feels Like Yesterday.</h1>
+            <p class="hero-sub">
+                Two years since you paused on a gym machine, interrogated my entire life, and somehow stole my heart before I could even form a proper sentence.
+            </p>
+        </header>
+
+        <!-- SECTION 1: SCENE OF THE CRIME -->
+        <section class="dossier-card reveal">
+            <span class="section-tag">✦ Exhibit 01 // Where It Began</span>
+            <h2 class="section-heading">
+                You, the <em>Pec Deck Fly</em>, and my blank brain.
+            </h2>
+
+            <!-- Minimalist Glowing Line-Art Pec Deck Fly Machine SVG -->
+            <div class="machine-stage">
+                <div class="machine-svg-wrap">
+                    <svg viewBox="0 0 220 165" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Soft Glow Aura -->
+                        <circle cx="110" cy="82" r="56" fill="url(#pecGlow)" opacity="0.28"/>
+                        <defs>
+                            <radialGradient id="pecGlow" cx="0.5" cy="0.5" r="0.5">
+                                <stop offset="0%" stop-color="#ffc2d1"/>
+                                <stop offset="100%" stop-color="#07060a" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Machine Base & Weight Frame -->
+                        <path d="M55 150 H165" stroke="#fceea7" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M88 150 V34 H132 V150" stroke="#fceea7" stroke-width="2" stroke-linejoin="round" opacity="0.65"/>
+
+                        <!-- Weight Stack Plates -->
+                        <rect x="95" y="48" width="30" height="6" rx="2" fill="#fceea7" opacity="0.25" stroke="#fceea7" stroke-width="1"/>
+                        <rect x="95" y="59" width="30" height="6" rx="2" fill="#fceea7" opacity="0.25" stroke="#fceea7" stroke-width="1"/>
+                        <rect x="95" y="70" width="30" height="6" rx="2" fill="#ffc2d1" opacity="0.4" stroke="#ffc2d1" stroke-width="1"/>
+                        <rect x="95" y="81" width="30" height="6" rx="2" fill="#fceea7" opacity="0.25" stroke="#fceea7" stroke-width="1"/>
+
+                        <!-- Top Crossbar -->
+                        <path d="M62 34 H158" stroke="#fceea7" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- Animated Pec Deck Fly Arms -->
+                        <g class="fly-arm-left">
+                            <path d="M65 34 V56 L42 66 V108" stroke="#ffc2d1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="37" y="76" width="10" height="28" rx="5" fill="#15121e" stroke="#ffc2d1" stroke-width="2"/>
+                        </g>
+
+                        <g class="fly-arm-right">
+                            <path d="M155 34 V56 L178 66 V108" stroke="#ffc2d1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="173" y="76" width="10" height="28" rx="5" fill="#15121e" stroke="#ffc2d1" stroke-width="2"/>
+                        </g>
+
+                        <!-- Seat & Backrest -->
+                        <rect x="102" y="96" width="16" height="32" rx="6" fill="#15121e" stroke="#fceea7" stroke-width="2"/>
+                        <rect x="94" y="128" width="32" height="9" rx="4.5" fill="#15121e" stroke="#ffc2d1" stroke-width="2"/>
+                        <path d="M110 137 V150" stroke="#fceea7" stroke-width="2.5"/>
+
+                        <!-- Little Sparkle Over Seat -->
+                        <path d="M110 14 L112.2 20.8 L119 23 L112.2 25.2 L110 32 L107.8 25.2 L101 23 L107.8 20.8 Z" fill="#fceea7"/>
+                    </svg>
+                </div>
+                <div class="machine-caption">COORDINATES: GYM FLOOR • PEC DECK FLY MACHINE</div>
+            </div>
+
+            <p class="body-text">
+                Most people go to the gym to train their muscles. You sat on the Pec Deck Fly machine and effortlessly trained my entire heart to belong to you.
+            </p>
+            <p class="body-text">
+                That big conversation we had—the way you asked me <span style="color: var(--yellow);">everything</span> about myself with so much curiosity and confidence—I wasn't even nervous about the questions. I was just completely mesmerized by <em style="color: var(--pink);">you</em>.
+            </p>
+        </section>
+
+        <!-- SECTION 2: THE INTERROGATION TRANSCRIPT (INTERACTIVE TOGGLE) -->
+        <section class="dossier-card reveal">
+            <span class="section-tag pink">✦ Exhibit 02 // Declassified Audio</span>
+            <h2 class="section-heading">
+                How the <span class="gold">Interrogation</span> actually went.
+            </h2>
+            <p class="body-text">
+                Tap below to switch between what happened on the outside and what was actually happening inside my head:
+            </p>
+
+            <!-- Toggle Buttons -->
+            <div class="toggle-bar" role="tablist">
+                <button class="toggle-btn active" id="tab-outside" data-target="panel-outside" type="button">
+                    What You Saw
+                </button>
+                <button class="toggle-btn" id="tab-inside" data-target="panel-inside" type="button">
+                    My Actual Brain
+                </button>
+            </div>
+
+            <!-- Panel 1: Outside -->
+            <div class="log-panel active" id="panel-outside">
+                <div class="chat-bubble bubble-her">
+                    <span class="bubble-label">You • Mid-Set Detective</span>
+                    "Wait, tell me everything—what do you do, where are you from, what's your whole story?"
+                </div>
+                <div class="chat-bubble bubble-me">
+                    <span class="bubble-label">Me • Trying to Look Normal</span>
+                    "Uhh... yeah, so basically..." <em>(forgets my own biography for 3 solid seconds)</em>
+                </div>
+                <div class="chat-bubble bubble-her">
+                    <span class="bubble-label">You • Follow-up Question #14</span>
+                    "Okay and what about this? And why that? Tell me properly."
+                </div>
+                <div class="chat-bubble bubble-me">
+                    <span class="bubble-label">Me • Completely Captivated</span>
+                    Smiling like an idiot, answering every single question honestly, wishing the conversation would never end.
+                </div>
+            </div>
+
+            <!-- Panel 2: Inside My Brain -->
+            <div class="log-panel" id="panel-inside">
+                <div class="brain-stat-grid">
+                    <div class="brain-stat">
+                        <span class="brain-stat-val">0%</span>
+                        <span class="brain-stat-lbl">Brain Thoughts Left</span>
+                    </div>
+                    <div class="brain-stat">
+                        <span class="brain-stat-val">148 BPM</span>
+                        <span class="brain-stat-lbl">Heart Rate (No Cardio)</span>
+                    </div>
+                </div>
+                <div class="chat-bubble bubble-me" style="margin-left: 0;">
+                    <span class="bubble-label">Internal Monologue // 00:01</span>
+                    "Hold on. Why is she this mesmerizing? How is she grilling me like an FBI agent while making me want to tell her my whole life story?"
+                </div>
+                <div class="chat-bubble bubble-her">
+                    <span class="bubble-label">System Alert</span>
+                    STATUS: <strong>COMPLETELY BLANK.</strong> Forgot workout routine. Forgot rest timer. Only focused on her voice.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TWO YEARS — HOW FAR WE'VE COME -->
+        <section class="dossier-card reveal">
+            <span class="section-tag">✦ Exhibit 03 // The Journey</span>
+            <h2 class="section-heading">
+                It feels like yesterday, yet look <em>how far we came</em>.
+            </h2>
+
+            <div class="timeline-list">
+                <div class="timeline-step">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-year">Day 01 • The Gym Floor</div>
+                    <p class="timeline-content">
+                        One big conversation by the Pec Deck Fly machine. You asking everything about me, and me standing there totally blank, not realizing I was looking at my whole future.
+                    </p>
+                </div>
+
+                <div class="timeline-step">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-year">Year 01 • Learning Each Other</div>
+                    <p class="timeline-content">
+                        Turning random talks into late nights, learning each other's silences, surviving our overthinking, and realizing we always come back to each other.
+                    </p>
+                </div>
+
+                <div class="timeline-step now">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-year">Year 02 • Right Here, Right Now</div>
+                    <p class="timeline-content">
+                        Still growing together, still choosing each other calmly, and building a life full of inside jokes, dreams, and quiet safety.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Subtle Inside-Reference Chips -->
+            <div class="memory-chips">
+                <span class="chip">✦ Our Safe Place</span>
+                <span class="chip">✦ Japan & Greece Dreams</span>
+                <span class="chip">✦ Corgi, Shih Tzu & Husky</span>
+                <span class="chip">✦ Still Blank Around You</span>
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE YEAR 2 ANNUAL INTERROGATION -->
+        <section class="dossier-card reveal">
+            <div class="progress-row">
+                <span class="section-tag pink" style="margin-bottom: 0;">✦ Exhibit 04 // Under Oath</span>
+                <span class="oath-counter" id="oath-counter">0 / 4 Answered</span>
+            </div>
+
+            <h2 class="section-heading">
+                Your <span class="gold">Annual Right</span> to Interrogate Me.
+            </h2>
+            <p class="body-text">
+                Because every single year, I want to be interrogated by you all over again. Tap each question to hear my Year 2 confession under oath:
+            </p>
+
+            <div class="question-stack">
+                <!-- Q1 -->
+                <button class="q-card" type="button" data-q="0">
+                    <div class="q-top">
+                        <div>
+                            <span class="q-num">QUESTION 01</span>
+                            <div class="q-prompt">Did you even know what you were saying that day at the gym?</div>
+                        </div>
+                        <div class="q-icon">+</div>
+                    </div>
+                    <div class="q-answer-wrap">
+                        <div class="q-answer">
+                            <span class="oath-tag">My Answer Under Oath:</span><br>
+                            Barely. My brain went completely blank the moment you started asking me everything. I was too busy being mesmerized by how effortlessly you held my entire attention.
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Q2 -->
+                <button class="q-card" type="button" data-q="1">
+                    <div class="q-top">
+                        <div>
+                            <span class="q-num">QUESTION 02</span>
+                            <div class="q-prompt">Do I still make your brain go blank two years later?</div>
+                        </div>
+                        <div class="q-icon">+</div>
+                    </div>
+                    <div class="q-answer-wrap">
+                        <div class="q-answer">
+                            <span class="oath-tag">My Answer Under Oath:</span><br>
+                            Every single time. Whether you're laughing, ranting, or giving me that intense detective look—two years in and I still lose my train of thought just looking at you.
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Q3 -->
+                <button class="q-card" type="button" data-q="2">
+                    <div class="q-top">
+                        <div>
+                            <span class="q-num">QUESTION 03</span>
+                            <div class="q-prompt">What are you proudest of over these two years?</div>
+                        </div>
+                        <div class="q-icon">+</div>
+                    </div>
+                    <div class="q-answer-wrap">
+                        <div class="q-answer">
+                            <span class="oath-tag">My Answer Under Oath:</span><br>
+                            How far we've come without giving up. We've grown so much—learning how to love each other softer, calmer, and deeper than day one. You're my favorite home.
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Q4 -->
+                <button class="q-card" type="button" data-q="3">
+                    <div class="q-top">
+                        <div>
+                            <span class="q-num">QUESTION 04</span>
+                            <div class="q-prompt">Why do you want me to interrogate you every single year?</div>
+                        </div>
+                        <div class="q-icon">+</div>
+                    </div>
+                    <div class="q-answer-wrap">
+                        <div class="q-answer">
+                            <span class="oath-tag">My Answer Under Oath:</span><br>
+                            Because I never want us to stop discovering each other. Ask me everything at Year 2, Year 10, and Year 50. I'll gladly sit across from you and go blank all over again.
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: RENEW ANNUAL INTERROGATION PACT -->
+        <section class="dossier-card renewal-card reveal">
+            <span class="section-tag">✦ Official Renewal // Year 02 → Forever</span>
+            <h2 class="section-heading">
+                Book Your <em>Next Interrogation</em>
+            </h2>
+            <p class="body-text">
+                No lawyers present. No hiding anything. Just me, completely yours, ready for every question you want to ask me for the rest of our lives.
+            </p>
+
+            <div class="stamp-seal" id="stamp-seal">
+                <div class="stamp-status" id="stamp-status">Awaiting Detective's Approval</div>
+                <div class="stamp-big-text" id="stamp-big-text">Annual Interrogation Pass: Year 3</div>
+            </div>
+
+            <button class="btn-renew" id="btn-renew" type="button">
+                Stamp &amp; Renew For Every Year ✦
+            </button>
+
+            <div class="final-confession" id="final-confession">
+                <p class="final-quote">
+                    “Happy 2 years of us, my love. Feels like yesterday, came a long way, and I'm still completely mesmerized by you.”
+                </p>
+                <div class="final-sign">Case Closed • Heart Permanently Yours 💛🖤🩷</div>
+            </div>
+        </section>
+
+        <footer>
+            Two Years Since The Pec Deck Fly • Built Slowly For You
+        </footer>
+
+    </main>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-
-            // =========================================================================
-            // 1. CUSTOM ANIMATED KUROMI VIDEO PLAYER (WITH LAPHING & MATILDA CAKE)
-            // =========================================================================
-            const vCanvas = document.getElementById('video-canvas');
-            const vCtx = vCanvas.getContext('2d');
-            const subtitleEl = document.getElementById('video-subtitle');
-            const playOverlay = document.getElementById('play-overlay');
-            const btnPlay = document.getElementById('btn-play');
-            const btnNextScene = document.getElementById('btn-next-scene');
-            const btnSound = document.getElementById('btn-sound');
-            const progressFill = document.getElementById('progress-fill');
-            const progressTrack = document.getElementById('progress-track');
-            const sceneLabel = document.getElementById('scene-label');
-
-            const scenes = [
-                {
-                    title: "Scene 1 / 4",
-                    subtitle: "“I said something stupid that I didn't mean at all... and hurt my favorite person.” 🥺🌧️",
-                    mode: "rain"
-                },
-                {
-                    title: "Scene 2 / 4",
-                    subtitle: "“Me wishing I could rewind time and bonk my own head before speaking!” 😭🔨",
-                    mode: "bonk"
-                },
-                {
-                    title: "Scene 3 / 4",
-                    subtitle: "“On EVERY festival, I promise to get your Mehandi done & hype up your stain!” 🌿✋🏻✨",
-                    mode: "mehandi"
-                },
-                {
-                    title: "Scene 4 / 4",
-                    subtitle: "“And I'll feed you spicy Laphing 🍜 & Matilda Chocolate Cake 🍫🎂 while it dries!” 💜",
-                    mode: "treats"
-                }
-            ];
-
-            const totalDuration = 24;
-            let currentTime = 0;
-            let isPlaying = false;
-            let soundOn = true;
-            let lastTick = performance.now();
-
-            function resizeVideo() {
-                const rect = vCanvas.parentElement.getBoundingClientRect();
-                const dpr = window.devicePixelRatio || 1;
-                vCanvas.width = rect.width * dpr;
-                vCanvas.height = rect.height * dpr;
-                vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-            window.addEventListener('resize', resizeVideo);
-            resizeVideo();
-
-            // Cute Music Box Synthesizer
+            // =================================================================
+            // 1. SOFT CHIME SYNTH (GENTLE, NO EXTERNAL AUDIO FILES)
+            // =================================================================
             let audioCtx = null;
-            let lastChimeStep = -1;
-            const notes = [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25];
-
-            function playNote(freq) {
-                if (!soundOn) return;
+            function playSoftChime(freq) {
                 try {
                     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                     if (audioCtx.state === 'suspended') audioCtx.resume();
+
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+
+                    gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
+
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start();
-                    osc.stop(audioCtx.currentTime + 0.7);
-                } catch (e) {}
-            }
-
-            function renderVideoScene(t) {
-                const rect = vCanvas.parentElement.getBoundingClientRect();
-                const w = rect.width;
-                const h = rect.height;
-                const idx = Math.min(3, Math.floor(t / 6));
-                const sc = scenes[idx];
-
-                subtitleEl.textContent = sc.subtitle;
-                sceneLabel.textContent = sc.title;
-                progressFill.style.width = `${(t / totalDuration) * 100}%`;
-
-                // Scene Background
-                const grad = vCtx.createLinearGradient(0, 0, 0, h);
-                if (sc.mode === 'rain') {
-                    grad.addColorStop(0, '#1a1429');
-                    grad.addColorStop(1, '#33244f');
-                } else if (sc.mode === 'bonk') {
-                    grad.addColorStop(0, '#2a163b');
-                    grad.addColorStop(1, '#4c2463');
-                } else if (sc.mode === 'mehandi') {
-                    grad.addColorStop(0, '#1f3322');
-                    grad.addColorStop(1, '#42234a');
-                } else {
-                    grad.addColorStop(0, '#3d1936');
-                    grad.addColorStop(1, '#662249');
-                }
-                vCtx.fillStyle = grad;
-                vCtx.fillRect(0, 0, w, h);
-
-                const cx = w / 2;
-                const cy = h * 0.42 + Math.sin(t * 4) * 3.5;
-
-                // Background Floating Props per Scene
-                vCtx.textAlign = 'center';
-                if (sc.mode === 'rain') {
-                    vCtx.strokeStyle = 'rgba(147, 197, 253, 0.45)';
-                    vCtx.lineWidth = 2;
-                    for (let i = 0; i < 16; i++) {
-                        const rx = (i * 31) % w;
-                        const ry = (t * 110 + i * 25) % (h * 0.78);
-                        vCtx.beginPath();
-                        vCtx.moveTo(rx, ry);
-                        vCtx.lineTo(rx - 2, ry + 10);
-                        vCtx.stroke();
-                    }
-                } else if (sc.mode === 'mehandi') {
-                    vCtx.font = '20px sans-serif';
-                    const icons = ['🌿', '✋🏻', '✨', '🪔', '🌸', '✨'];
-                    for (let i = 0; i < 6; i++) {
-                        const px = cx + Math.cos(t * 1.4 + i * 1.05) * (w * 0.34);
-                        const py = cy + Math.sin(t * 1.8 + i * 1.05) * 38;
-                        vCtx.fillText(icons[i], px, py);
-                    }
-                } else if (sc.mode === 'treats') {
-                    vCtx.font = '22px sans-serif';
-                    const icons = ['🍜', '🍫', '🎂', '🌶️', '💜', '🎀'];
-                    for (let i = 0; i < 6; i++) {
-                        const px = cx + Math.cos(t * 1.6 + i * 1.05) * (w * 0.35);
-                        const py = cy + Math.sin(t * 2.0 + i * 1.05) * 40;
-                        vCtx.fillText(icons[i], px, py);
-                    }
-                }
-
-                // Draw Cute Kuromi Character in Center
-                vCtx.save();
-                vCtx.translate(cx, cy);
-
-                // Ears
-                vCtx.fillStyle = '#1e152a';
-                vCtx.beginPath();
-                vCtx.moveTo(-22, -18);
-                vCtx.quadraticCurveTo(-50, -64, -36, -68);
-                vCtx.quadraticCurveTo(-18, -64, -4, -26);
-                vCtx.fill();
-
-                vCtx.beginPath();
-                vCtx.moveTo(22, -18);
-                vCtx.quadraticCurveTo(50, -64, 36, -68);
-                vCtx.quadraticCurveTo(18, -64, 4, -26);
-                vCtx.fill();
-
-                // Pink Pom-poms
-                vCtx.fillStyle = '#ff85b3';
-                vCtx.beginPath();
-                vCtx.arc(-38, -67, 6.5, 0, Math.PI * 2);
-                vCtx.arc(38, -67, 6.5, 0, Math.PI * 2);
-                vCtx.fill();
-
-                // Hood
-                vCtx.fillStyle = '#1e152a';
-                vCtx.beginPath();
-                vCtx.ellipse(0, 0, 42, 34, 0, 0, Math.PI * 2);
-                vCtx.fill();
-
-                // White Face
-                vCtx.fillStyle = '#ffffff';
-                vCtx.beginPath();
-                vCtx.ellipse(0, 8, 32, 24, 0, 0, Math.PI * 2);
-                vCtx.fill();
-
-                // Pink Skull
-                vCtx.fillStyle = '#ff85b3';
-                vCtx.beginPath();
-                vCtx.arc(0, -16, 7.5, 0, Math.PI * 2);
-                vCtx.fill();
-
-                // Eyes & Mouth
-                vCtx.fillStyle = '#1e152a';
-                if (sc.mode === 'rain' || sc.mode === 'bonk') {
-                    vCtx.beginPath();
-                    vCtx.arc(-13, 8, 4.2, 0, Math.PI * 2);
-                    vCtx.arc(13, 8, 4.2, 0, Math.PI * 2);
-                    vCtx.fill();
-
-                    vCtx.strokeStyle = '#1e152a';
-                    vCtx.lineWidth = 2;
-                    vCtx.beginPath();
-                    vCtx.arc(0, 20, 4.5, Math.PI, 0);
-                    vCtx.stroke();
-
-                    if (sc.mode === 'bonk') {
-                        vCtx.font = '22px sans-serif';
-                        vCtx.save();
-                        vCtx.rotate(Math.sin(t * 12) * 0.35);
-                        vCtx.fillText('🔨', 32, -26);
-                        vCtx.restore();
-                    }
-                } else {
-                    // Happy Eyes
-                    vCtx.strokeStyle = '#1e152a';
-                    vCtx.lineWidth = 2.5;
-                    vCtx.beginPath();
-                    vCtx.arc(-13, 8, 5, Math.PI, 0);
-                    vCtx.stroke();
-                    vCtx.beginPath();
-                    vCtx.arc(13, 8, 5, Math.PI, 0);
-                    vCtx.stroke();
-
-                    // Smile
-                    vCtx.beginPath();
-                    vCtx.arc(0, 14, 5.5, 0, Math.PI);
-                    vCtx.stroke();
-
-                    // Held Items Banner
-                    vCtx.font = '19px sans-serif';
-                    if (sc.mode === 'mehandi') {
-                        vCtx.fillText('🌿✋🏻✨', 0, 44);
-                    } else {
-                        vCtx.fillText('🍜🌶️ 🍫🎂', 0, 44);
-                    }
-                }
-
-                // Blush
-                vCtx.fillStyle = 'rgba(255, 133, 179, 0.7)';
-                vCtx.beginPath();
-                vCtx.ellipse(-21, 14, 5.5, 3, 0, 0, Math.PI * 2);
-                vCtx.ellipse(21, 14, 5.5, 3, 0, 0, Math.PI * 2);
-                vCtx.fill();
-
-                vCtx.restore();
-            }
-
-            function videoLoop(now) {
-                const dt = (now - lastTick) / 1000;
-                lastTick = now;
-
-                if (isPlaying) {
-                    currentTime += dt;
-                    const step = Math.floor(currentTime / 0.75);
-                    if (step !== lastChimeStep) {
-                        lastChimeStep = step;
-                        playNote(notes[step % notes.length]);
-                    }
-
-                    if (currentTime >= totalDuration) {
-                        currentTime = 0;
-                        isPlaying = false;
-                        playOverlay.classList.remove('hidden');
-                        btnPlay.textContent = '↻ Replay';
-                    }
-                }
-
-                renderVideoScene(currentTime);
-                requestAnimationFrame(videoLoop);
-            }
-            requestAnimationFrame(videoLoop);
-
-            function toggleVideo() {
-                isPlaying = !isPlaying;
-                if (isPlaying) {
-                    playOverlay.classList.add('hidden');
-                    btnPlay.textContent = '⏸ Pause';
-                    playNote(523.25);
-                } else {
-                    btnPlay.textContent = '▶ Play';
+                    osc.stop(audioCtx.currentTime + 0.9);
+                } catch (e) {
+                    // Fail silently if browser restricts audio
                 }
             }
 
-            playOverlay.addEventListener('click', toggleVideo);
-            btnPlay.addEventListener('click', toggleVideo);
+            // =================================================================
+            // 2. OPENING CASE FILE COVER INTERACTION
+            // =================================================================
+            const coverScreen = document.getElementById('cover-screen');
+            const btnOpenFile = document.getElementById('btn-open-file');
 
-            btnNextScene.addEventListener('click', () => {
-                const nextIdx = (Math.floor(currentTime / 6) + 1) % 4;
-                currentTime = nextIdx * 6 + 0.05;
-                if (!isPlaying) toggleVideo();
+            btnOpenFile.addEventListener('click', () => {
+                playSoftChime(523.25);
+                setTimeout(() => playSoftChime(659.25), 140);
+                coverScreen.classList.add('is-closed');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+
+                // Ensure top reveals animate immediately after opening
+                setTimeout(() => {
+                    document.querySelectorAll('.reveal').forEach((el, i) => {
+                        if (i < 2) el.classList.add('visible');
+                    });
+                }, 250);
             });
 
-            progressTrack.addEventListener('click', (e) => {
-                const r = progressTrack.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-                currentTime = ratio * totalDuration;
-                renderVideoScene(currentTime);
-            });
+            // =================================================================
+            // 3. INTERACTIVE INTERROGATION TOGGLE (OUTSIDE VS INSIDE BRAIN)
+            // =================================================================
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            const logPanels = document.querySelectorAll('.log-panel');
 
-            btnSound.addEventListener('click', () => {
-                soundOn = !soundOn;
-                btnSound.textContent = soundOn ? '🎵 Sound: ON' : '🔇 Sound: OFF';
-            });
+            toggleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    toggleBtns.forEach(b => b.classList.remove('active'));
+                    logPanels.forEach(p => p.classList.remove('active'));
 
-            // =========================================================================
-            // 2. INTERACTIVE MEHANDI STAMP CARDS
-            // =========================================================================
-            const stampCards = document.querySelectorAll('.stamp-card');
-            const stampCounter = document.getElementById('stamp-counter');
-            let stampedTotal = 0;
-
-            stampCards.forEach(card => {
-                card.addEventListener('click', (e) => {
-                    if (!card.classList.contains('stamped')) {
-                        card.classList.add('stamped');
-                        stampedTotal++;
-                        stampCounter.textContent = `${stampedTotal} / 4 Stamped`;
-                        playNote(587.33 + stampedTotal * 55);
-                    }
-                    burstEmojis(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, ['🌿', '✋🏻', '🍜', '🍫', '💜']);
+                    btn.classList.add('active');
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) targetPanel.classList.add('active');
+                    playSoftChime(587.33);
                 });
             });
 
-            // =========================================================================
-            // 3. PLAYFUL FORGIVENESS BUTTONS & MODAL
-            // =========================================================================
-            const btnYes = document.getElementById('btn-yes');
-            const btnNo = document.getElementById('btn-no');
-            const pleadText = document.getElementById('plead-text');
-            const modal = document.getElementById('celebration-modal');
+            // =================================================================
+            // 4. INTERACTIVE YEAR-2 INTERROGATION QUESTION CARDS
+            // =================================================================
+            const qCards = document.querySelectorAll('.q-card');
+            const oathCounter = document.getElementById('oath-counter');
+            const answeredSet = new Set();
 
-            const pleas = [
-                "Wait! I promised spicy Laphing & Matilda Chocolate Cake! 🍜🍫",
-                "Think of all our Festival Mehandi dates! 🌿✋🏻",
-                "I'll feed you Laphing with my own hands while your mehandi dries! 🥺",
-                "Look at Kuromi's teary puppy eyes! 💀🎀",
-                "Okay, the 'Still Mad' button is officially ticklish now! 😤💜"
-            ];
-            let dodgeCount = 0;
+            qCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-q');
+                    const isOpening = !card.classList.contains('opened');
+                    card.classList.toggle('opened');
 
-            function dodgeNo(e) {
-                if (e && e.cancelable) e.preventDefault();
-                dodgeCount++;
-                pleadText.textContent = pleas[dodgeCount % pleas.length];
-                pleadText.style.color = '#db2777';
-
-                const moveX = (Math.random() - 0.5) * 120;
-                const moveY = (Math.random() - 0.5) * 40;
-                btnNo.style.transform = `translate(${moveX}px, ${moveY}px) scale(${Math.max(0.78, 1 - dodgeCount * 0.04)})`;
-                btnYes.style.transform = `scale(${Math.min(1.14, 1 + dodgeCount * 0.03)})`;
-                playNote(440);
-            }
-
-            btnNo.addEventListener('mouseover', dodgeNo);
-            btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
-            btnNo.addEventListener('click', dodgeNo);
-
-            btnYes.addEventListener('click', () => {
-                playNote(523.25);
-                setTimeout(() => playNote(659.25), 110);
-                setTimeout(() => playNote(783.99), 220);
-                setTimeout(() => playNote(1046.5), 340);
-
-                stampCards.forEach(c => c.classList.add('stamped'));
-                stampCounter.textContent = '4 / 4 Stamped';
-
-                burstEmojis(window.innerWidth / 2, window.innerHeight / 2, ['💜', '🍜', '🍫', '🎂', '🌿', '🎀']);
-                modal.classList.add('open');
+                    if (isOpening) {
+                        answeredSet.add(id);
+                        oathCounter.textContent = `${answeredSet.size} / 4 Answered`;
+                        playSoftChime(523.25 + answeredSet.size * 55);
+                    }
+                });
             });
 
-            document.getElementById('btn-celebrate-more').addEventListener('click', (e) => {
-                playNote(880);
-                burstEmojis(
-                    e.clientX || window.innerWidth / 2,
-                    e.clientY || window.innerHeight / 2,
-                    ['🫂', '💋', '🍜', '🍫', '🎂', '🌿', '💜']
-                );
+            // =================================================================
+            // 5. FINAL STAMP RENEWAL & STARLIGHT BURST
+            // =================================================================
+            const btnRenew = document.getElementById('btn-renew');
+            const stampSeal = document.getElementById('stamp-seal');
+            const stampStatus = document.getElementById('stamp-status');
+            const stampBigText = document.getElementById('stamp-big-text');
+            const finalConfession = document.getElementById('final-confession');
+            let isRenewed = false;
+
+            btnRenew.addEventListener('click', (e) => {
+                const cx = e.clientX || window.innerWidth / 2;
+                const cy = e.clientY || window.innerHeight / 2;
+
+                if (!isRenewed) {
+                    isRenewed = true;
+                    stampSeal.classList.add('stamped');
+                    stampStatus.textContent = '✓ SEALED UNDER OATH • FOREVER';
+                    stampBigText.textContent = 'Interrogated By You Every Year';
+                    btnRenew.textContent = 'Send More Starlight ✦';
+                    finalConfession.classList.add('revealed');
+
+                    playSoftChime(523.25);
+                    setTimeout(() => playSoftChime(659.25), 140);
+                    setTimeout(() => playSoftChime(783.99), 280);
+                    setTimeout(() => playSoftChime(1046.5), 440);
+                } else {
+                    playSoftChime(783.99);
+                }
+
+                spawnStarBurst(cx, cy);
             });
 
-            // =========================================================================
-            // 4. EMOJI BURST & AMBIENT SPARKLES
-            // =========================================================================
-            function burstEmojis(x, y, list) {
-                for (let i = 0; i < 14; i++) {
+            function spawnStarBurst(x, y) {
+                const symbols = ['✦', '💛', '🩷', '✨', '✧'];
+                for (let i = 0; i < 16; i++) {
                     const el = document.createElement('div');
-                    el.className = 'burst-particle';
-                    el.textContent = list[Math.floor(Math.random() * list.length)];
+                    el.className = 'burst-star';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
                     el.style.left = `${x}px`;
                     el.style.top = `${y}px`;
+                    el.style.color = i % 2 === 0 ? '#fceea7' : '#ffc2d1';
                     document.body.appendChild(el);
 
                     const angle = Math.random() * Math.PI * 2;
-                    const dist = 45 + Math.random() * 95;
+                    const dist = 50 + Math.random() * 105;
                     const tx = Math.cos(angle) * dist;
-                    const ty = Math.sin(angle) * dist - 25;
+                    const ty = Math.sin(angle) * dist - 35;
 
                     el.animate([
                         { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
                         { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.25)`, opacity: 0 }
                     ], {
-                        duration: 900 + Math.random() * 350,
+                        duration: 1000 + Math.random() * 400,
                         easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
                         fill: 'forwards'
                     });
 
-                    setTimeout(() => el.remove(), 1300);
+                    setTimeout(() => el.remove(), 1450);
                 }
             }
 
-            const bgCanvas = document.getElementById('bg-canvas');
-            const bgCtx = bgCanvas.getContext('2d');
-            let bw, bh;
-            const dots = [];
-
-            function resizeBg() {
-                bw = bgCanvas.width = window.innerWidth;
-                bh = bgCanvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resizeBg);
-            resizeBg();
-
-            for (let i = 0; i < 24; i++) {
-                dots.push({
-                    x: Math.random() * bw,
-                    y: Math.random() * bh,
-                    r: Math.random() * 2.5 + 1.2,
-                    vy: -Math.random() * 0.35 - 0.12,
-                    vx: (Math.random() - 0.5) * 0.2,
-                    color: i % 2 === 0 ? '255, 133, 179' : '192, 132, 252',
-                    a: Math.random() * 0.45 + 0.15
+            // =================================================================
+            // 6. SCROLL REVEAL OBSERVER
+            // =================================================================
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
                 });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // =================================================================
+            // 7. CONSTELLATION BACKGROUND CANVAS (BLACK, YELLOW & PINK)
+            // =================================================================
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            let stars = [];
+            const palette = ['#fceea7', '#ffc2d1', '#ffffff'];
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
-            function drawBg() {
-                bgCtx.clearRect(0, 0, bw, bh);
-                dots.forEach(d => {
-                    d.x += d.vx;
-                    d.y += d.vy;
-                    if (d.y < -10) { d.y = bh + 10; d.x = Math.random() * bw; }
-                    bgCtx.beginPath();
-                    bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    bgCtx.fillStyle = `rgba(${d.color}, ${d.a})`;
-                    bgCtx.fill();
-                });
-                requestAnimationFrame(drawBg);
+            function initStars() {
+                stars = [];
+                const count = Math.min(75, Math.floor((w * h) / 11000));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: Math.random() * 1.5 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.18,
+                        vy: (Math.random() - 0.5) * 0.18,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: Math.random() * 0.55 + 0.2
+                    });
+                }
             }
-            drawBg();
+
+            function animateConstellation() {
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle constellation connecting lines
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+
+                    if (s.x < 0) s.x = w;
+                    if (s.x > w) s.x = 0;
+                    if (s.y < 0) s.y = h;
+                    if (s.y > h) s.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = s.alpha;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < stars.length; j++) {
+                        const s2 = stars[j];
+                        const dx = s.x - s2.x;
+                        const dy = s.y - s2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 85) {
+                            ctx.beginPath();
+                            ctx.moveTo(s.x, s.y);
+                            ctx.lineTo(s2.x, s2.y);
+                            ctx.strokeStyle = '#fceea7';
+                            ctx.globalAlpha = (1 - dist / 85) * 0.08;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateConstellation);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initStars();
+            });
+            resizeCanvas();
+            initStars();
+            animateConstellation();
         });
     </script>
 </body>
